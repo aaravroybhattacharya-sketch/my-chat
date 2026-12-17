@@ -4,9 +4,8 @@ A responsive static landing page for the My Chat Windows desktop application.
 
 ## Preview locally
 
-Open `index.html` in a browser. Some browsers restrict `fetch()` from `file://`,
-so the download CTA may continue to say that the installer is coming soon during
-local file preview. This is expected; the availability check works when hosted.
+Open `index.html` in a browser. The download buttons link directly to the
+repository's latest GitHub Release.
 
 For a local web server, from this folder run:
 
@@ -18,13 +17,11 @@ Then open http://localhost:8000.
 
 ## Publish the Windows installer
 
-The website is ready for hosting, but the compiled Windows installer is not
-included because the app project currently contains a Windows build script,
-not a precompiled `MyChatSetup.exe`.
-
-1. Build the installer on Windows using the app project's `build_installer_windows.bat`.
-2. Copy `dist\MyChatSetup.exe` into this website's `downloads/` folder.
-3. Deploy the website. The download button automatically changes to **Download for Windows** when `/downloads/MyChatSetup.exe` is available.
+The Windows build workflow publishes `MyChatSetup.exe` to the repository's
+latest GitHub Release. Both download buttons link to that release, so the
+installer is downloaded directly without copying it into the website folder.
+Run **Build My Chat Windows Installer** from the repository's Actions tab to
+build and publish the latest installer.
 
 ## Publish the website
 
@@ -39,9 +36,9 @@ or any standard static web host. No build command is required.
 
 - `index.html` — page structure, product sections, FAQ and metadata
 - `styles.css` — responsive visual design
-- `script.js` — mobile navigation and installer availability check
+- `script.js` — mobile navigation
 - `assets/my-chat-icon.png` — the My Chat app icon used by the Windows project
-- `downloads/` — destination for the compiled installer
+- `downloads/` — reserved for any static download assets
 
 ## Product accuracy and security note
 

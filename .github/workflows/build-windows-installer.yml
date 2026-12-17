@@ -41,6 +41,17 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Publish latest installer download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest Windows Installer
+          target_commitish: ${{ github.sha }}
+          files: app/dist/MyChatSetup.exe
+          overwrite_files: true
+          make_latest: true
+          fail_on_unmatched_files: true
+
       - name: Attach installer to tagged GitHub release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2

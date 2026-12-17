@@ -33,7 +33,6 @@ The following assets should also load:
 - `/script.js`
 - `/assets/my-chat-icon.png`
 
-The Windows download button remains marked as coming soon until the actual
-`MyChatSetup.exe` file is placed at `website/downloads/MyChatSetup.exe` before
-redeployment. A missing installer should not prevent the website itself from
-loading.
+The Windows download buttons point directly to the latest GitHub Release.
+Run the **Build My Chat Windows Installer** workflow to publish or update
+`MyChatSetup.exe`; no website redeployment is needed for installer updates.

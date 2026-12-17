@@ -14,10 +14,9 @@ This route uses a Windows build runner, so you do not need to install Python or 
 2. Upload the **contents of this project folder** to the repository root. The `.github/workflows/build-windows-installer.yml` file must remain in the `.github/workflows/` folder.
 3. Open the repository's **Actions** tab and select **Build My Chat Windows Installer**.
 4. Click **Run workflow** and run it on the `main` branch.
-5. When the run completes successfully, open that run and download the artifact named **MyChatSetup-Windows-x64**.
-6. Extract the artifact ZIP. It contains the actual `MyChatSetup.exe` installer.
+5. When the run completes successfully, download the **MyChatSetup.exe** installer from the repository's latest GitHub Release. The workflow also stores a temporary build artifact named **MyChatSetup-Windows-x64**.
 
-The workflow also creates a GitHub Release with `MyChatSetup.exe` attached when you push a version tag such as `v1.1.0`.
+The website's **Download for Windows** buttons link directly to the latest GitHub Release. A manual workflow run publishes or updates that release; pushing a version tag such as `v1.1.0` also creates a versioned release with the installer attached.
 
 ## Build locally on Windows instead
 
@@ -42,11 +41,7 @@ python -m pytest tests -q
 
 The static marketing website is in `website/`. The root `netlify.toml` sets Netlify's publish directory to `website`, which prevents a root-level Page not Found error when deploying this complete repository. Leave Netlify's Base directory and Build command blank. For manual drag-and-drop deployment, use the separate website-only ZIP and deploy the extracted folder with `index.html` at its top level. See `website/NETLIFY_DEPLOY.md`.
 
-To enable its download buttons, put the compiled installer at:
-
-`website/downloads/MyChatSetup.exe`
-
-Then deploy the contents of `website/` to your static hosting provider. The website checks for that exact path and enables the download buttons when the installer is present.
+The website's download buttons use the latest GitHub Release URL, so no installer copy in `website/downloads/` or website redeployment is needed when publishing a new build.
 
 ## Data location
 
