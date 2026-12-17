@@ -1,7 +1,3 @@
-Place the compiled Windows installer here and name it exactly:
-
-MyChatSetup.exe
-
-The website checks for this file and automatically enables its download buttons
-when it is available. Do not put the project ZIP or Python source here; visitors
-should download the compiled Windows installer only.
+This folder is not used for the Windows installer. The website's download
+buttons link to the repository's latest GitHub Release, where the Windows
+build workflow publishes MyChatSetup.exe.
