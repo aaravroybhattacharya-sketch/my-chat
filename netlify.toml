@@ -1,0 +1,4 @@
+[build]
+  # Netlify publishes the static site from this subfolder.
+  # Keep Base directory and Build command blank in the Netlify UI.
+  publish = "website"
